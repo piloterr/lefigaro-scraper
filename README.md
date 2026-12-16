@@ -15,8 +15,8 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Le Figaro Article API](#le-figaro-article-api) | `/v2/lefigaro/article` | 1 | Read one Le Figaro story |
-| [Le Figaro Search API](#le-figaro-search-api) | `/v2/lefigaro/search` | 1 | List Le Figaro stories from the front page, a section URL, or a keyword. |
+| [Le Figaro Article API](#le-figaro-article-api) | `/v2/lefigaro/article` | 100 | Read one Le Figaro story |
+| [Le Figaro Search API](#le-figaro-search-api) | `/v2/lefigaro/search` | 100 | List Le Figaro stories from the front page, a section URL, or a keyword. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Le Figaro story: headline, byline, timestamps, and paragraphs.
 
-`GET | POST https://api.piloterr.com/v2/lefigaro/article` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/lefigaro/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -157,7 +157,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List Le Figaro stories from the front page, a section URL, or a keyword.
 
-`GET | POST https://api.piloterr.com/v2/lefigaro/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/lefigaro/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -311,7 +311,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/lefigaro/article` **1**, `/v2/lefigaro/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/lefigaro/article` **100**, `/v2/lefigaro/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Le Figaro API return?
 
