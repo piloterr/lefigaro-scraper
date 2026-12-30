@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://immobilier.lefigaro.fr/article/notre-apport-etait-beaucoup-trop-juste-comment-ils-sont-devenus-proprietaires-sans-passer-par-les-banques-20261205");
+    "query=" + Uri.EscapeDataString("https://www.lefigaro.fr/international/italie-a-trieste-l-afflux-d-exiles-tempere-le-bilan-migratoire-du-gouvernement-meloni-20261228");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/lefigaro/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

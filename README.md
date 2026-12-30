@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Le Figaro Scraper API by Piloterr – scrape Le Figaro data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=lefigaro-scraper"><img src="images/banner.png" alt="Le Figaro Scraper API by Piloterr – scrape Le Figaro data as JSON" width="100%"></a>
 </p>
 
 # Le Figaro Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=lefigaro-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Le Figaro Scraper API** lets you extract public data from Le Figaro as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Le Figaro Article API** — Read one Le Figaro story: headline, byline, timestamps, and paragraphs.
-- **Le Figaro Search API** — List Le Figaro stories from the front page, a section URL, or a keyword.
+- **Le Figaro Article API** — Read a Le Figaro article from its URL: headline, byline, dates, section, image and paragraphs, for press monitoring or text analysis.
+- **Le Figaro Search API** — Get Le Figaro story links and headlines from a keyword, a section URL or the front page, to follow French news and feed article extraction.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Le Figaro Article API](#le-figaro-article-api) | `/v2/lefigaro/article` | 100 | Read one Le Figaro story |
-| [Le Figaro Search API](#le-figaro-search-api) | `/v2/lefigaro/search` | 100 | List Le Figaro stories from the front page, a section URL, or a keyword. |
+| [Le Figaro Article API](#le-figaro-article-api) | `/v2/lefigaro/article` | 100 | Read a Le Figaro article from its URL |
+| [Le Figaro Search API](#le-figaro-search-api) | `/v2/lefigaro/search` | 100 | Get Le Figaro story links and headlines from a keyword, a section URL or the front page, to follow French news and feed article extraction. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=lefigaro-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Le Figaro Article API
 
-Read one Le Figaro story: headline, byline, timestamps, and paragraphs.
+Read a Le Figaro article from its URL: headline, byline, dates, section, image and paragraphs, for press monitoring or text analysis.
 
 `GET | POST https://api.piloterr.com/v2/lefigaro/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Le Figaro story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Le Figaro article URL from search. |
+| `query` | string | ✅ | URL of an article on lefigaro.fr or one of its subdomains, such as a url returned by Le Figaro Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/lefigaro/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://immobilier.lefigaro.fr/article/notre-apport-etait-beaucoup-trop-juste-comment-ils-sont-devenus-proprietaires-sans-passer-par-les-banques-20261205",
+        "query": "https://www.lefigaro.fr/international/italie-a-trieste-l-afflux-d-exiles-tempere-le-bilan-migratoire-du-gouvernement-meloni-20261228",
     },
     timeout=120,
 )
@@ -88,12 +88,13 @@ type LeFigaroArticle = {
   section?: string;
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://immobilier.lefigaro.fr/article/notre-apport-etait-beaucoup-trop-juste-comment-ils-sont-devenus-proprietaires-sans-passer-par-les-banques-20261205",
+  "query": "https://www.lefigaro.fr/international/italie-a-trieste-l-afflux-d-exiles-tempere-le-bilan-migratoire-du-gouvernement-meloni-20261228",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/lefigaro/article?${params}`, {
@@ -114,7 +115,7 @@ POST https://api.piloterr.com/v2/lefigaro/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://immobilier.lefigaro.fr/article/notre-apport-etait-beaucoup-trop-juste-comment-ils-sont-devenus-proprietaires-sans-passer-par-les-banques-20261205"}
+{"query": "https://www.lefigaro.fr/international/italie-a-trieste-l-afflux-d-exiles-tempere-le-bilan-migratoire-du-gouvernement-meloni-20261228"}
 ```
 </details>
 
@@ -124,19 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://immobilier.lefigaro.fr/article/notre-apport-etait-beaucoup-trop-juste-comment-ils-sont-devenus-proprietaires-sans-passer-par-les-…",
-  "title": "«Notre apport était beaucoup trop juste» : comment ils sont devenus propriétaires sans passer par les banques",
+  "url": "https://www.lefigaro.fr/international/italie-a-trieste-l-afflux-d-exiles-tempere-le-bilan-migratoire-du-gouvernement-meloni-20261228",
+  "title": "Italie : à Trieste, l’afflux d’exilés tempère le bilan migratoire du gouvernement Meloni",
   "authors": [
     "example"
   ],
-  "section": "Immobilier",
-  "image_url": "https://i.f1g.fr/media/cms/1200x_cropupscale/2026/12/04/5f6ecf7a3a6301854ffeeafed85becbdcaf6744ad1959c71a336fd588661096b.jpg",
+  "section": "International",
+  "image_url": "https://i.f1g.fr/media/cms/1200x_cropupscale/2026/12/27/eb94228d23de6afaa2533abc109d0acd10ca183a4a7caf8df405309b9a7ba1bf.jpg",
   "paragraphs": [
-    "Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils.",
-    "TÉMOIGNAGES - Avec un budget serré et sans aide familiale, obtenir un prêt bancaire relève de l’exploit. Trois primo-accédants dévoilent …"
+    "Rubriques et services du Figaro",
+    "Par Quentin Raverdy Envoyé spécial à Trieste"
   ],
-  "description": "TÉMOIGNAGES - Avec un budget serré et sans aide familiale, obtenir un prêt bancaire relève de l’exploit. Trois primo-accédants dévoilent …",
-  "published_at": "2026-12-05T07:30:06+01:00"
+  "updated_at": "2026-12-28T14:00:00+01:00",
+  "description": "REPORTAGE - Rome se félicite d’avoir fortement limité les arrivées illégales sur son territoire. Mais sur cette étape de la « route des B…",
+  "published_at": "2026-12-28T14:00:00+01:00"
 }
 ```
 
@@ -144,18 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article that was read. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names credited on the article, including news agencies. |
+| `section` | string | Section of the newspaper, such as International. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Text of the page in reading order, one string per paragraph. |
+| `updated_at` | string | Date and time of the last update, ISO 8601. |
+| `description` | string | Standfirst published with the article. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## Le Figaro Search API
 
-List Le Figaro stories from the front page, a section URL, or a keyword.
+Get Le Figaro story links and headlines from a keyword, a section URL or the front page, to follow French news and feed article extraction.
 
 `GET | POST https://api.piloterr.com/v2/lefigaro/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -163,8 +166,8 @@ List Le Figaro stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Le Figaro URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A keyword for the search of Le Figaro, or the URL of a page on lefigaro.fr. Leave empty for the front page. |
+| `page` | number | — | Page number, starting at 1. Front page and section results come 20 per page; it does not fetch further keyword results. |
 
 ### Python example
 
@@ -177,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/lefigaro/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.lefigaro.fr",
+        "query": "climat",
     },
     timeout=120,
 )
@@ -194,7 +197,6 @@ type LeFigaroSearch = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -206,7 +208,7 @@ type LeFigaroSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.lefigaro.fr",
+  "query": "climat",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/lefigaro/search?${params}`, {
@@ -227,7 +229,7 @@ POST https://api.piloterr.com/v2/lefigaro/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.lefigaro.fr"}
+{"query": "climat"}
 ```
 </details>
 
@@ -239,9 +241,12 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://immobilier.lefigaro.fr/article/notre-apport-etait-beaucoup-trop-juste-comment-ils-sont-devenus-proprietaires-sans-passer-par-les-…",
-      "title": "«Notre apport était beaucoup trop juste» : comment ils sont devenus propriétaires sans passer par les banques",
-      "image_url": "https://i.f1g.fr/media/cms/1200x_cropupscale/2026/12/04/5f6ecf7a3a6301854ffeeafed85becbdcaf6744ad1959c71a336fd588661096b.jpg"
+      "url": "https://immobilier.lefigaro.fr/article/a-paris-un-syndic-condamne-pour-avoir-ignore-pendant-pres-d-un-an-les-reclamations-d-un-couple-de-…",
+      "title": "À Paris, un syndic condamné pour avoir ignoré pendant près d’un an les réclamations d’un couple de copropriétaires"
+    },
+    {
+      "url": "https://immobilier.lefigaro.fr/article/ils-ont-casse-le-thermometre-pourquoi-les-dpe-de-classe-c-vont-devenir-la-norme-meme-sans-travaux-…",
+      "title": "«Ils ont cassé le thermomètre» : pourquoi les DPE de classe C vont devenir la norme, même sans travaux dans les logements"
     }
   ],
   "pagination": {
@@ -258,11 +263,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Story links, each with title, url and, when the link carries a picture, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (links returned), total_results, total_pages (both null for a keyword search) and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -296,7 +300,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Le Figaro plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Le Figaro plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=lefigaro-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -312,11 +316,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/lefigaro/article` **100**, `/v2/lefigaro/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/lefigaro/article` **100**, `/v2/lefigaro/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=lefigaro-scraper) for plans.
 
 ### What data does the Le Figaro API return?
 
-Each endpoint returns structured JSON: **Le Figaro Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **Le Figaro Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **Le Figaro Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **Le Figaro Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Le Figaro results?
 
@@ -355,20 +359,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=lefigaro-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=lefigaro-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=lefigaro-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=lefigaro-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Le Figaro is a trademark of its respective owner. This repository is not affiliated with or endorsed by Le Figaro. Examples are released under the MIT license.</sub>
